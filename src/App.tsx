@@ -1,3 +1,5 @@
+import BudgetForm from "./components/BudgetForm";
+
 function App() {
   return (
     <>
@@ -5,7 +7,7 @@ function App() {
         <h1 className="uppercase text-center font-black text-4xl text-white">Planificador de Gastos</h1>
       </header>
       <div className="max-w-3xl mx-auto bg-white shadow-lg rounded-xl mt-10 p-10">
-        <p>Formulario</p>
+        <BudgetForm />
       </div>
     </>
   );
