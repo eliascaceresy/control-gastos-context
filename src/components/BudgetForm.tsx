@@ -1,7 +1,11 @@
-import { useMemo, useState, type SubmitEvent } from "react";
+import { useContext, useMemo, useState, type SubmitEvent } from "react";
+import { BudgetContext } from "../context/BudgetContext";
 
 const BudgetForm = () => {
   const [budget, setBudget] = useState(0);
+  const context = useContext(BudgetContext);
+
+  console.log(context);
 
   const isValidBudget = useMemo(() => {
     return budget <= 0 || isNaN(budget);
