@@ -1,11 +1,16 @@
-export type BudgetActions = { type: "SET_BUDGET"; payload: { budget: number } };
+export type BudgetActions =
+  | { type: "SET_BUDGET"; payload: { budget: number } }
+  | { type: "SHOW_MODAL" }
+  | { type: "HIDE_MODAL" };
 
 export type BudgetState = {
   budget: number;
+  isModalOpen: boolean;
 };
 
 export const initialState: BudgetState = {
   budget: 0,
+  isModalOpen: false,
 };
 
 export const budgetReducer = (state: BudgetState = initialState, action: BudgetActions) => {
@@ -14,6 +19,16 @@ export const budgetReducer = (state: BudgetState = initialState, action: BudgetA
       return {
         ...state,
         budget: action.payload.budget,
+      };
+    case "SHOW_MODAL":
+      return {
+        ...state,
+        isModalOpen: true,
+      };
+    case "HIDE_MODAL":
+      return {
+        ...state,
+        isModalOpen: false,
       };
     default:
       return state;
