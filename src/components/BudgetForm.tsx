@@ -1,11 +1,9 @@
-import { useContext, useMemo, useState, type SubmitEvent } from "react";
-import { BudgetContext } from "../context/BudgetContext";
+import { useMemo, useState, type SubmitEvent } from "react";
+import { useBudget } from "../hooks/useBudget";
 
 const BudgetForm = () => {
   const [budget, setBudget] = useState(0);
-  const context = useContext(BudgetContext);
-
-  console.log(context);
+  const { dispatch } = useBudget();
 
   const isValidBudget = useMemo(() => {
     return budget <= 0 || isNaN(budget);
@@ -13,6 +11,7 @@ const BudgetForm = () => {
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>): void => {
     e.preventDefault();
+    dispatch({ type: "SET_BUDGET", payload: { budget } });
   };
 
   return (
