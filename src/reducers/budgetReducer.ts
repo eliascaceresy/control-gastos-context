@@ -1,16 +1,22 @@
+import { v4 as uuidv4 } from "uuid";
+import type { ExpenseDraft, ExpenseType } from "../types";
+
 export type BudgetActions =
   | { type: "SET_BUDGET"; payload: { budget: number } }
   | { type: "SHOW_MODAL" }
-  | { type: "HIDE_MODAL" };
+  | { type: "HIDE_MODAL" }
+  | { type: "ADD_EXPENSE"; payload: { expense: ExpenseDraft } };
 
 export type BudgetState = {
   budget: number;
   isModalOpen: boolean;
+  expenses: ExpenseType[];
 };
 
 export const initialState: BudgetState = {
   budget: 0,
   isModalOpen: false,
+  expenses: [],
 };
 
 export const budgetReducer = (state: BudgetState = initialState, action: BudgetActions) => {
@@ -29,6 +35,11 @@ export const budgetReducer = (state: BudgetState = initialState, action: BudgetA
       return {
         ...state,
         isModalOpen: false,
+      };
+    case "ADD_EXPENSE":
+      return {
+        ...state,
+        expenses: [...state.expenses, { ...action.payload.expense, id: uuidv4() }],
       };
     default:
       return state;
