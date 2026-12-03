@@ -1,3 +1,24 @@
 @import "tailwindcss";
 @import "react-date-picker/dist/DatePicker.css";
 @import "react-calendar/dist/Calendar.css";
+
+/*** SWIPE LIST OVERRIDES **/
+.swipeable-list-item__leading-actions,
+.swipeable-list-item__trailing-actions {
+  color: #fff;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.swipeable-list-item__leading-actions {
+  background-color: #2563eb;
+}
+.swipeable-list-item__trailing-actions {
+  background-color: #db2777;
+}
+.swipeable-list .swipe-action {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

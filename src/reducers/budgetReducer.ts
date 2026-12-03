@@ -5,7 +5,8 @@ export type BudgetActions =
   | { type: "SET_BUDGET"; payload: { budget: number } }
   | { type: "SHOW_MODAL" }
   | { type: "HIDE_MODAL" }
-  | { type: "ADD_EXPENSE"; payload: { expense: ExpenseDraft } };
+  | { type: "ADD_EXPENSE"; payload: { expense: ExpenseDraft } }
+  | { type: "DELETE_EXPENSE"; payload: { expenseId: ExpenseType["id"] } };
 
 export type BudgetState = {
   budget: number;
@@ -40,6 +41,11 @@ export const budgetReducer = (state: BudgetState = initialState, action: BudgetA
       return {
         ...state,
         expenses: [...state.expenses, { ...action.payload.expense, id: uuidv4() }],
+      };
+    case "DELETE_EXPENSE":
+      return {
+        ...state,
+        expenses: state.expenses.filter(expense => expense.id !== action.payload.expenseId),
       };
     default:
       return state;

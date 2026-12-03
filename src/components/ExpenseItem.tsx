@@ -4,6 +4,7 @@ import type { ExpenseType } from "../types";
 import { formatDate } from "../utils";
 import AmountDisplay from "./AmountDisplay";
 import { categories } from "../data/expenseCategories";
+import { useBudget } from "../hooks/useBudget";
 
 import "react-swipeable-list/dist/styles.css";
 
@@ -11,24 +12,31 @@ type ExpenseItemPropsType = {
   expense: ExpenseType;
 };
 
-const leadingActions = () => (
-  <LeadingActions>
-    <SwipeAction onClick={() => console.info("swipe action triggered")}>Editar</SwipeAction>
-  </LeadingActions>
-);
-
-const trailingActions = () => (
-  <TrailingActions>
-    <SwipeAction destructive={true} onClick={() => console.info("swipe action triggered")}>
-      Eliminar
-    </SwipeAction>
-  </TrailingActions>
-);
-
 const ExpenseItem = ({ expense }: ExpenseItemPropsType) => {
+  const { dispatch } = useBudget();
+
   const categoryInfo = useMemo(() => {
     return categories.find(category => category.id === expense.expenseCategory);
   }, [expense]);
+
+  const leadingActions = () => (
+    <LeadingActions>
+      <SwipeAction onClick={() => console.info("swipe action triggered")}>Editar</SwipeAction>
+    </LeadingActions>
+  );
+
+  const trailingActions = () => (
+    <TrailingActions>
+      <SwipeAction
+        destructive={true}
+        onClick={() => {
+          dispatch({ type: "DELETE_EXPENSE", payload: { expenseId: expense.id } });
+        }}
+      >
+        Eliminar
+      </SwipeAction>
+    </TrailingActions>
+  );
 
   return (
     <SwipeableList>
