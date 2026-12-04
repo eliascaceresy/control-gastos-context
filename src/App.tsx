@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { ToastContainer, Bounce } from "react-toastify";
 import BudgetForm from "./components/BudgetForm";
 import { useBudget } from "./hooks/useBudget";
@@ -8,6 +8,11 @@ import ExpenseList from "./components/ExpenseList";
 
 function App() {
   const { state } = useBudget();
+
+  useEffect(() => {
+    localStorage.setItem("budget", JSON.stringify(state.budget));
+    localStorage.setItem("expenses", JSON.stringify(state.expenses));
+  }, [state.budget, state.expenses]);
 
   const isValidBudget = useMemo(() => {
     return state.budget > 0;

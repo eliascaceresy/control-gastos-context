@@ -17,10 +17,20 @@ export type BudgetState = {
   expenseEditing: ExpenseType;
 };
 
+const initialBudget = (): number => {
+  const storedBudget = localStorage.getItem("budget");
+  return storedBudget ? Number(storedBudget) : 0;
+};
+
+const initialExpenses = (): ExpenseType[] => {
+  const storedExpenses = localStorage.getItem("expenses");
+  return storedExpenses ? JSON.parse(storedExpenses) : [];
+};
+
 export const initialState: BudgetState = {
-  budget: 0,
+  budget: initialBudget(),
   isModalOpen: false,
-  expenses: [],
+  expenses: initialExpenses(),
   expenseEditing: null as unknown as ExpenseType, // Initialize with a default value or handle it appropriately
 };
 
