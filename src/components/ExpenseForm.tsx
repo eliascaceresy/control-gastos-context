@@ -6,7 +6,7 @@ import { useBudget } from "../hooks/useBudget";
 import type { ExpenseDraft, Value } from "../types";
 
 const ExpenseForm = () => {
-  const { state, dispatch } = useBudget();
+  const { state, dispatch, availableBudget } = useBudget();
 
   const [expense, setExpense] = useState<ExpenseDraft>({
     expenseName: "",
@@ -14,10 +14,12 @@ const ExpenseForm = () => {
     expenseCategory: "",
     expenseDate: new Date(),
   });
+  const [previousAmount, setPreviousAmount] = useState<number>(0);
 
   useEffect(() => {
     if (state.expenseEditing) {
       setExpense(state.expenseEditing);
+      setPreviousAmount(state.expenseEditing.expenseAmount);
     }
   }, [state.expenseEditing]);
 
@@ -28,6 +30,7 @@ const ExpenseForm = () => {
       expenseCategory: "",
       expenseDate: new Date(),
     });
+    setPreviousAmount(0);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -52,6 +55,11 @@ const ExpenseForm = () => {
 
     if (Object.values(expense).includes("") || expense.expenseAmount <= 0) {
       toast.error("Todos los campos son obligatorios y la cantidad debe ser mayor a 0");
+      return;
+    }
+
+    if (expense.expenseAmount - previousAmount > availableBudget) {
+      toast.error("No tienes suficiente presupuesto disponible para este gasto");
       return;
     }
 
