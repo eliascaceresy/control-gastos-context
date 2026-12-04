@@ -8,7 +8,8 @@ export type BudgetActions =
   | { type: "ADD_EXPENSE"; payload: { expense: ExpenseDraft } }
   | { type: "DELETE_EXPENSE"; payload: { expenseId: ExpenseType["id"] } }
   | { type: "EDIT_EXPENSE"; payload: { expense: ExpenseType } }
-  | { type: "UPDATE_EXPENSE"; payload: { expense: ExpenseType } };
+  | { type: "UPDATE_EXPENSE"; payload: { expense: ExpenseType } }
+  | { type: "RESET_APP" };
 
 export type BudgetState = {
   budget: number;
@@ -75,6 +76,13 @@ export const budgetReducer = (state: BudgetState = initialState, action: BudgetA
         ),
         expenseEditing: null,
         isModalOpen: false,
+      };
+    case "RESET_APP":
+      return {
+        ...initialState,
+        budget: 0,
+        isModalOpen: false,
+        expenses: [],
       };
     default:
       return state;
