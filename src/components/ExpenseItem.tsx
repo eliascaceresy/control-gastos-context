@@ -21,7 +21,13 @@ const ExpenseItem = ({ expense }: ExpenseItemPropsType) => {
 
   const leadingActions = () => (
     <LeadingActions>
-      <SwipeAction onClick={() => console.info("swipe action triggered")}>Editar</SwipeAction>
+      <SwipeAction
+        onClick={() => {
+          dispatch({ type: "EDIT_EXPENSE", payload: { expense } });
+        }}
+      >
+        Editar
+      </SwipeAction>
     </LeadingActions>
   );
 

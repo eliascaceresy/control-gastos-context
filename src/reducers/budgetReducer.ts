@@ -6,18 +6,22 @@ export type BudgetActions =
   | { type: "SHOW_MODAL" }
   | { type: "HIDE_MODAL" }
   | { type: "ADD_EXPENSE"; payload: { expense: ExpenseDraft } }
-  | { type: "DELETE_EXPENSE"; payload: { expenseId: ExpenseType["id"] } };
+  | { type: "DELETE_EXPENSE"; payload: { expenseId: ExpenseType["id"] } }
+  | { type: "EDIT_EXPENSE"; payload: { expense: ExpenseType } }
+  | { type: "UPDATE_EXPENSE"; payload: { expense: ExpenseType } };
 
 export type BudgetState = {
   budget: number;
   isModalOpen: boolean;
   expenses: ExpenseType[];
+  expenseEditing: ExpenseType;
 };
 
 export const initialState: BudgetState = {
   budget: 0,
   isModalOpen: false,
   expenses: [],
+  expenseEditing: null as unknown as ExpenseType, // Initialize with a default value or handle it appropriately
 };
 
 export const budgetReducer = (state: BudgetState = initialState, action: BudgetActions) => {
@@ -46,6 +50,21 @@ export const budgetReducer = (state: BudgetState = initialState, action: BudgetA
       return {
         ...state,
         expenses: state.expenses.filter(expense => expense.id !== action.payload.expenseId),
+      };
+    case "EDIT_EXPENSE":
+      return {
+        ...state,
+        expenseEditing: action.payload.expense,
+        isModalOpen: true,
+      };
+    case "UPDATE_EXPENSE":
+      return {
+        ...state,
+        expenses: state.expenses.map(expense =>
+          expense.id === action.payload.expense.id ? action.payload.expense : expense,
+        ),
+        expenseEditing: null,
+        isModalOpen: false,
       };
     default:
       return state;

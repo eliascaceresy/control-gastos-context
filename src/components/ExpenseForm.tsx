@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import DatePicker from "react-date-picker";
 import { toast } from "react-toastify";
 import { categories } from "../data/expenseCategories";
@@ -6,7 +6,7 @@ import { useBudget } from "../hooks/useBudget";
 import type { ExpenseDraft, Value } from "../types";
 
 const ExpenseForm = () => {
-  const { dispatch } = useBudget();
+  const { state, dispatch } = useBudget();
 
   const [expense, setExpense] = useState<ExpenseDraft>({
     expenseName: "",
@@ -14,6 +14,12 @@ const ExpenseForm = () => {
     expenseCategory: "",
     expenseDate: new Date(),
   });
+
+  useEffect(() => {
+    if (state.expenseEditing) {
+      setExpense(state.expenseEditing);
+    }
+  }, [state.expenseEditing]);
 
   const handleReset = () => {
     setExpense({
@@ -48,14 +54,21 @@ const ExpenseForm = () => {
       toast.error("Todos los campos son obligatorios y la cantidad debe ser mayor a 0");
       return;
     }
-    dispatch({ type: "ADD_EXPENSE", payload: { expense } });
+
+    if (state.expenseEditing) {
+      dispatch({ type: "UPDATE_EXPENSE", payload: { expense: { ...expense, id: state.expenseEditing.id } } });
+    } else {
+      dispatch({ type: "ADD_EXPENSE", payload: { expense } });
+    }
     handleReset();
     dispatch({ type: "HIDE_MODAL" });
   };
 
   return (
     <form className="space-y-5" onSubmit={handleSubmit}>
-      <legend className="uppercase text-center text-2xl font-black border-b-4 border-blue-500 py-2">Nuevo Gasto</legend>
+      <legend className="uppercase text-center text-2xl font-black border-b-4 border-blue-500 py-2">
+        {state.expenseEditing ? "Editar Gasto" : "Nuevo Gasto"}
+      </legend>
       <div className="flex flex-col gap-2">
         <label htmlFor="expenseName" className="text-xl">
           Nombre Gasto:
@@ -114,7 +127,7 @@ const ExpenseForm = () => {
       </div>
       <input
         type="submit"
-        value="Añadir Gasto"
+        value={state.expenseEditing ? "Guardar Cambios" : "Añadir Gasto"}
         className="bg-blue-600 w-full p-2 text-white uppercase font-bold cursor-pointer rounded-lg mt-5"
       />
     </form>
